@@ -56,4 +56,23 @@ public class SocieteHashSet implements IDepartement<Departement> {
         tree.addAll(departements);
         return tree;
     }
+    // Noms et tris demandes par le Prosit 9.
+    @Override
+    public void afficherDepartements() {
+        displayDepartement();
+    }
+
+    @Override
+    public void trierDepartementsParId() {
+        System.out.println(trierDepartementById());
+    }
+
+    @Override
+    public void trierDepartementsParNomEtNombreEmployes() {
+        java.util.List<Departement> liste = new java.util.ArrayList<>(departements);
+        liste.sort(java.util.Comparator.comparing(Departement::getNom)
+                .thenComparingInt(Departement::getNbrEmployes)
+                .thenComparingInt(Departement::getId));
+        System.out.println(liste);
+    }
 }

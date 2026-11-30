@@ -47,6 +47,23 @@ public class Departement implements Comparable<Departement> {
         this.nom = nom;
     }
 
+    // Alias des getters/setters avec les noms du sujet Prosit 9.
+    public String getNomDepartement() {
+        return getNom();
+    }
+
+    public void setNomDepartement(String nomDepartement) {
+        setNom(nomDepartement);
+    }
+
+    public int getNombreEmployes() {
+        return getNbrEmployes();
+    }
+
+    public void setNombreEmployes(int nombreEmployes) {
+        setNbrEmployes(nombreEmployes);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null) return false;
