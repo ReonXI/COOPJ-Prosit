@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class SocieteArrayList implements IGestion<Employe> {
+public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
 
     List<Employe> employes = new ArrayList<>();
 
@@ -38,6 +38,17 @@ public class SocieteArrayList implements IGestion<Employe> {
     }
 
     @Override
+    public List<Employe> rechercherParDepartement(String nomDepartement) {
+        List<Employe> resultat = new ArrayList<>();
+        for (Employe e : employes) {
+            if (e.getDepartement().equals(nomDepartement)) {
+                resultat.add(e);
+            }
+        }
+        return resultat;
+    }
+
+    @Override
     public void trierEmployeParId() {
         Collections.sort(employes);
     }
@@ -46,6 +57,7 @@ public class SocieteArrayList implements IGestion<Employe> {
     public void trierEmployeParNomDepartementEtGrade() {
         Collections.sort(employes,
                 new ComparatorParDepartement()
-                        .thenComparing(new ComparatorParGrade()));
+                        .thenComparing(new ComparatorParGrade())
+                        .thenComparing(Employe::getNom));
     }
 }

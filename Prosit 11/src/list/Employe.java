@@ -77,6 +77,11 @@ public class Employe implements Comparable<Employe>{
     }
 
     @Override
+    public int hashCode() {
+        return java.util.Objects.hash(id, nom);
+    }
+
+    @Override
     public int compareTo(Employe o) {
         return id - o.id;
     }
